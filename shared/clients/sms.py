@@ -34,31 +34,45 @@ def send_otp_sms(mobile, otp):
 
 def send_sms_to_mobile(var1, mobile, msg):
     try:
-
-
-
+        print("\n========== LIFeboat OTP SMS STARTED ==========")
+        print("Mobile:", mobile)
+        print("Message ID:", msg)
+        print("SMS Provider: Lifeboat Technologies")
 
         url = "https://sms.lifeboattechnologies.com/dev/bulkV2"
+
         params = {
-            "authorization": "CfnZkoK6sueIEU9GwL3BbiXgD8xluNQ0HlRTPrbzpSmVJ152O7tyWbQfSXVBO94Nra0DhHx6YkosTEzu",
+            "authorization": "YOUR_AUTHORIZATION_TOKEN",
             "route": "dlt",
-            "sender_id": "VOCABE",      # VOCABE
+            "sender_id": "VOCABE",
             "message": msg,
             "variables_values": f"{var1}|",
             "flash": "0",
             "numbers": str(mobile)
         }
-        print(params)
+
+        print("Sending OTP SMS request...")
+
         response = requests.get(
             url,
             params=params,
             timeout=10
         )
-        print(response)
+
+        print("HTTP Status Code:", response.status_code)
+        print("SMS Provider Response:", response.text)
+
         if response.status_code == 200:
+            print("SUCCESS: SMS provider returned HTTP 200")
+            print("========== LIFEBOAT OTP SMS COMPLETED ==========\n")
             return True
+
+        print("FAILED: SMS provider returned an HTTP error")
+        print("========== LIFEBOAT OTP SMS FAILED ==========\n")
+
         return False
 
     except Exception as e:
-        print("Error sending OTP SMS:", str(e))
+        print("OTP SMS Error:", str(e))
+        print("========== LIFEBOAT OTP SMS EXCEPTION ==========\n")
         return False
