@@ -227,8 +227,8 @@ AUTH_USER_MODEL = "db.UserMaster"
 
 SIMPLE_JWT = {
     "BLACKLIST_DB_ALIAS": "default",
-    "ACCESS_TOKEN_LIFETIME": timedelta(days=float(os.getenv("ACCESS_TOKEN_LIFETIME_IN_MINUTES", 1))),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=float(os.getenv("REFRESH_TOKEN_LIFETIME_IN_DAYS", 7))),
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=float(os.getenv("ACCESS_TOKEN_LIFETIME_IN_DAYS", 360))),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=float(os.getenv("REFRESH_TOKEN_LIFETIME_IN_DAYS", 365))),
 }
 
 AUTH_PASSWORD_VALIDATORS = [
