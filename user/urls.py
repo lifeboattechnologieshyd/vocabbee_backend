@@ -6,6 +6,7 @@ from .compete import TournamentResultAPIView, TournamentLeaderboardAPIView, Tour
     TournamentAnswersAPIView
 from .dailychallenges import DailyChallengesAPIView, DailyChallengeWordsAPIView, DailyChallengeSubmitAPIView, \
     DailyChallengeResultAPIView, DailyChallengeStatsAPIView, DailyChallengeHistoryAPIView
+from .dictionary import DictionaryWordListAPIView, DictionaryWordDetailAPIView
 from .practice import StartPractice, SubmitPracticeAnswer, SkipPracticeQuestion, EndPractice, PracticeStats, \
     PracticeHistoryAPIView, HomeStats
 from .support import CreateSupportTicketAPIView, SupportTicketDetailAPIView, SendSupportMessageAPIView, \
@@ -68,6 +69,9 @@ urlpatterns = [
     path("tournaments/leaderboard/<uuid:tournament_id>", TournamentLeaderboardAPIView.as_view()),
     path("tournaments/history", TournamentHistoryAPIView.as_view()),
     path("tournaments/answers", TournamentAnswersAPIView.as_view()),
+
+    path("dictionary", DictionaryWordListAPIView.as_view()),
+    path("dictionary/<uuid:word_id>", DictionaryWordDetailAPIView.as_view()),
 
 
 ]
